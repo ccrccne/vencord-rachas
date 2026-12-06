@@ -3,7 +3,7 @@
  * @author cancercocaine
  * @authorId 1425095870399123662
  * @description Cuenta los días seguidos que llevas hablando con alguien por mensaje privado. Haz clic derecho en la persona para ver tu racha.
- * @version 1.0.1
+ * @version 1.0.2
  * @source https://github.com/ccrccne/vencord-rachas
  */
 
@@ -15,6 +15,22 @@ function dayKey(d) {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 const shift = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+
+// Busca el dispatcher de Discord (el que avisa de los eventos). Discord le cambia el nombre seguido,
+// así que se prueba en los stores y luego en todos los módulos, mirando que tenga subscribe y dispatch.
+function findDispatcher(Webpack, ...stores) {
+    const ok = d => !!d && typeof d.subscribe === "function" && typeof d.dispatch === "function" && typeof d.unsubscribe === "function";
+    for (const store of stores) {
+        if (!store) continue;
+        if (ok(store._dispatcher)) return store._dispatcher;
+        for (const key of Object.keys(store)) {
+            try { if (ok(store[key])) return store[key]; } catch { }
+        }
+    }
+    const found = Webpack.getModule(ok, { searchExports: true }) ?? Webpack.getModule(ok);
+    if (!found) throw new Error("No se encontró el dispatcher de Discord.");
+    return found;
+}
 
 module.exports = class Rachas {
     constructor(meta) {
@@ -30,9 +46,7 @@ module.exports = class Rachas {
         this.data = Data.load(STORE_KEY) ?? {};
         this.UserStore = Webpack.getStore("UserStore");
         this.ChannelStore = Webpack.getStore("ChannelStore");
-        // Discord cambió cómo exporta el dispatcher: se toma del store y, si no, se busca también dentro de los exports.
-        this.dispatcher = this.UserStore?._dispatcher
-            ?? Webpack.getByKeys("dispatch", "subscribe", "unsubscribe", { searchExports: true });
+        this.dispatcher = findDispatcher(Webpack, this.UserStore, this.ChannelStore);
         this.dispatcher.subscribe("MESSAGE_CREATE", this.onMessage);
         this.dispatcher.subscribe("LOAD_MESSAGES_SUCCESS", this.onLoad);
 
