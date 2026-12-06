@@ -3,7 +3,7 @@
  * @author cancercocaine
  * @authorId 1425095870399123662
  * @description Cuenta los días seguidos que llevas hablando con alguien por mensaje privado. Haz clic derecho en la persona para ver tu racha.
- * @version 1.0.0
+ * @version 1.0.1
  * @source https://github.com/ccrccne/vencord-rachas
  */
 
@@ -30,7 +30,9 @@ module.exports = class Rachas {
         this.data = Data.load(STORE_KEY) ?? {};
         this.UserStore = Webpack.getStore("UserStore");
         this.ChannelStore = Webpack.getStore("ChannelStore");
-        this.dispatcher = Webpack.getByKeys("dispatch", "subscribe", "unsubscribe");
+        // Discord cambió cómo exporta el dispatcher: se toma del store y, si no, se busca también dentro de los exports.
+        this.dispatcher = this.UserStore?._dispatcher
+            ?? Webpack.getByKeys("dispatch", "subscribe", "unsubscribe", { searchExports: true });
         this.dispatcher.subscribe("MESSAGE_CREATE", this.onMessage);
         this.dispatcher.subscribe("LOAD_MESSAGES_SUCCESS", this.onLoad);
 
