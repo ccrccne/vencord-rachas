@@ -6,6 +6,10 @@ En tu lista de mensajes directos, al lado del nombre de cada persona aparece una
 
 Sirve para **Vencord** y para **BetterDiscord** ([ver más abajo](#versión-para-betterdiscord)).
 
+![Al escribirse hoy, la racha con Kai pasa de ⏳ a ⭐](images/rachas.gif)
+
+<sub>Demostración con nombres y fotos inventados.</sub>
+
 ![Lista de mensajes directos con rachas al lado de cada nombre](images/rachas.png)
 
 <sub>Demostración con nombres inventados.</sub>
@@ -112,7 +116,7 @@ vencord-rachas/
 │   └── index.tsx            # plugin para Vencord
 ├── betterdiscord/
 │   └── Rachas.plugin.js     # plugin para BetterDiscord
-├── images/                  # imagen de demostración
+├── images/                  # imagen y GIF de demostración
 └── README.md
 ```
 
