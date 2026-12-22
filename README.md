@@ -1,5 +1,9 @@
 # Rachas
 
+<p align="center"><a href="https://ccrccne.github.io/mochicord/"><img src="https://raw.githubusercontent.com/ccrccne/mochicord/main/web/banner.png" width="720" alt="Mochicord: tus plugins, en los dos Discord"></a></p>
+
+> **Rachas viene incluido en [Mochicord](https://ccrccne.github.io/mochicord/)**, mi propio programa de plugins para el Discord normal y Discord Phoenix. Lo activas con un botón, junto a mis otros plugins y cientos más. La descarga estará muy pronto en [su página](https://ccrccne.github.io/mochicord/).
+
 ¿Cuántos días seguidos llevas hablando con tu mejor amiga? Rachas lo cuenta por ti.
 
 En tu lista de mensajes directos, al lado del nombre de cada persona aparece una estrellita con el número de días seguidos en que **las dos** se escribieron. Si ayer hablaron pero hoy todavía no, la estrella cambia a un relojito ⏳ para que no se te olvide.
